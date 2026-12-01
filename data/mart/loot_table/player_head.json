@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:player_head",
+          "functions": [
+            { "function": "minecraft:fill_player_head", "entity": "this" },
+            { "function": "minecraft:set_custom_data", "tag": "{mt_probe:1b}" }
+          ]
+        }
+      ]
+    }
+  ]
+}

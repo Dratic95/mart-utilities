@@ -1,0 +1,9 @@
+{
+  "criteria": {
+    "gateway": {
+      "trigger": "minecraft:enter_block",
+      "conditions": { "block": "minecraft:end_gateway" }
+    }
+  },
+  "rewards": { "function": "mart_claim:util/gateway" }
+}

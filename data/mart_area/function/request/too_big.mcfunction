@@ -1,0 +1,1 @@
+tellraw @s ["",{"nbt":"prefix.area","storage":"mart:const","interpret":true},{"text":"Too big: each side can be at most ","color":"red"},{"score":{"name":"#area.size","objective":"mt.cfg"},"color":"white"},{"text":" blocks.","color":"red"}]

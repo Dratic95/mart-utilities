@@ -1,0 +1,2 @@
+# Macro args: leader.
+$tellraw @s ["",{"text":"  ","color":"gray"},{"nbt":"list[{id:$(leader)}].name","storage":"mart:players","color":"white"},{"text":"'s team invited you. ","color":"gray"},{"text":"[Accept]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 70300000"},"hoverEvent":{"action":"show_text","contents":"Your land becomes the team's land"}},{"text":" "},{"text":"[Decline]","color":"red","clickEvent":{"action":"run_command","value":"/trigger mt.click set 70400000"}}]

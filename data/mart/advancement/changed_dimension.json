@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "moved": {
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "rewards": {
+    "function": "mart_claim:util/dim_changed"
+  }
+}

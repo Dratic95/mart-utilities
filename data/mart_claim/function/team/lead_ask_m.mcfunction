@@ -1,0 +1,2 @@
+# Macro args: p, code.
+$tellraw @s ["",{"nbt":"prefix.team","storage":"mart:const","interpret":true},{"text":"Make ","color":"yellow"},{"nbt":"list[{id:$(p)}].name","storage":"mart:players","color":"white"},{"text":" the leader? You become an officer. ","color":"yellow"},{"text":"[Hand over]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(code)"}},{"text":" "},{"text":"[Cancel]","color":"gray","clickEvent":{"action":"run_command","value":"/trigger mt.click set 70000000"}}]

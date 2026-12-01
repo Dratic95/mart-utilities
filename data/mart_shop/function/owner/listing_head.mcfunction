@@ -1,0 +1,2 @@
+# Macro args: slot, iid, ns, path, mark.
+$tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"Editing ","color":"gray"},{"translate":"item.$(ns).$(path)","fallback":"%s","with":[{"translate":"block.$(ns).$(path)","fallback":"$(iid)"}],"color":"white","hoverEvent":{"action":"show_item","contents":{"id":"$(iid)","count":1}}},{"text":"$(mark)","color":"light_purple"},{"text":"  (slot $(slot))","color":"dark_gray"}]

@@ -1,0 +1,2 @@
+# Context: as the seller. Macro args: iid, ns, path, qty, pay, sid.
+$tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"selector":"@a[tag=mt.buyer,limit=1]","color":"white"},{"text":" bought $(qty)x ","color":"gray"},{"translate":"item.$(ns).$(path)","fallback":"%s","with":[{"translate":"block.$(ns).$(path)","fallback":"$(iid)"}],"color":"white"},{"text":" at shop #$(sid) for ","color":"gray"},{"text":"$(pay) MB","color":"yellow"},{"text":".","color":"gray"}]

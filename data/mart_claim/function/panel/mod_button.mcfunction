@@ -1,0 +1,1 @@
+tellraw @s ["",{"text":"  "},{"text":"[Moderate this land]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger mt.click set 64500000"},"hoverEvent":{"action":"show_text","contents":"Staff: change this owner's visitor rules or unclaim chunks"}}]

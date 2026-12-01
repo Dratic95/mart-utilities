@@ -1,0 +1,5 @@
+# mart_bank:pay/amount_menu
+# Macro args: id (the chosen recipient).
+
+$tellraw @s ["",{"nbt":"prefix.bank","storage":"mart:const","interpret":true},{"text":"How much do you want to pay ","color":"gray"},{"nbt":"list[{id:$(id)}].name","storage":"mart:players","color":"white"},{"text":"?","color":"gray"}]
+tellraw @s ["",{"text":"  "},{"text":"[10]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 11100010"}},{"text":" "},{"text":"[50]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 11100050"}},{"text":" "},{"text":"[100]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 11100100"}},{"text":" "},{"text":"[500]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 11100500"}},{"text":" "},{"text":"[1000]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 11101000"}},{"text":" "},{"text":"[Custom]","color":"yellow","clickEvent":{"action":"run_command","value":"/trigger mt.click set 11200000"},"hoverEvent":{"action":"show_text","contents":"Type an exact amount"}}]

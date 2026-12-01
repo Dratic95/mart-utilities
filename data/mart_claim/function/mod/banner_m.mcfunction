@@ -1,0 +1,2 @@
+# Macro args: n, s.
+$tellraw @s ["",{"text":"  Moderating the land of ","color":"gold"},{"nbt":"list[{id:$(n)}].name","storage":"mart:players","color":"white"},{"text":"$(s). Click its chunks on the map to change their rules or unclaim them. ","color":"gold"},{"text":"[Land rules]","color":"yellow","clickEvent":{"action":"run_command","value":"/trigger mt.click set 63000000"}},{"text":" "},{"text":"[Stop]","color":"red","clickEvent":{"action":"run_command","value":"/trigger mt.click set 64600000"}}]

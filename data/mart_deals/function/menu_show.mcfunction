@@ -1,0 +1,3 @@
+# Macro args: what (fixed word), id, n, back (numbers).
+$tellraw @s ["",{"nbt":"prefix.deals","storage":"mart:const","interpret":true},{"text":"Deals for $(what) #$(id)","color":"white"}]
+$tellraw @s ["",{"text":"  "},{"text":"[New coupon]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger mt.click set 30100000"},"hoverEvent":{"action":"show_text","contents":"Make a coupon item to hand to someone"}},{"text":" "},{"text":"[Discounts ($(n))]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 31000000"},"hoverEvent":{"action":"show_text","contents":"Give players a discount or free access"}},{"text":" "},{"text":"[Back]","color":"gray","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(back)"}}]

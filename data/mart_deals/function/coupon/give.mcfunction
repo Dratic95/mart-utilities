@@ -1,0 +1,3 @@
+# mart_deals:coupon/give
+# Macro args: value, serial (numbers), where, exp (texts built by this pack).
+$give @s minecraft:paper[minecraft:custom_name='{"text":"Coupon: $(value) MB off","color":"gold","italic":false}',minecraft:lore=['{"text":"$(where)","color":"gray","italic":false}','{"text":"Expires: $(exp)","color":"gray","italic":false}','{"text":"Hold it in your off-hand when paying.","color":"dark_gray","italic":false}','{"text":"Serial $(serial)","color":"dark_gray","italic":false}'],minecraft:custom_data={mt_coupon:{serial:$(serial)}},minecraft:enchantment_glint_override=true,minecraft:max_stack_size=1] 1

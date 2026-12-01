@@ -1,0 +1,1 @@
+tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"This listing is already at the stock limit of ","color":"red"},{"score":{"name":"#shop.stock","objective":"mt.cfg"},"color":"white"},{"text":".","color":"red"}]

@@ -1,0 +1,2 @@
+# Macro args: leader (and the rest of the team record).
+$tellraw @s ["",{"nbt":"prefix.team","storage":"mart:const","interpret":true},{"nbt":"list[{id:$(leader)}].name","storage":"mart:players","color":"white"},{"text":"'s team","color":"white"},{"text":"  (","color":"gray"},{"score":{"name":"$tn","objective":"mt.tmp"},"color":"gray"},{"text":" of ","color":"gray"},{"score":{"name":"#cl.tsize","objective":"mt.cfg"},"color":"gray"},{"text":" members)","color":"gray"}]

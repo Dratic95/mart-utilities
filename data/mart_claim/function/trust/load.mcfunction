@@ -1,0 +1,2 @@
+# Macro args: o.
+$data modify storage mart:tmp tl set from storage mart_claim:data owners."$(o)".t

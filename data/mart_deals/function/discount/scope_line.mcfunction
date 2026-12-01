@@ -1,0 +1,2 @@
+# Macro args: iid, ns, path (ids), slot, code (numbers).
+$tellraw @s ["",{"text":"  "},{"text":"[Only: ","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(code)"}},{"translate":"item.$(ns).$(path)","fallback":"%s","with":[{"translate":"block.$(ns).$(path)","fallback":"$(iid)"}],"color":"white","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(code)"}},{"text":"]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(code)"}},{"text":"  slot $(slot)","color":"dark_gray"}]

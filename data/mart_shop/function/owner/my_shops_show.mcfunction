@@ -1,0 +1,2 @@
+# Macro args: id, x, y, z, n, code (numbers), dn, tag (fixed strings).
+$tellraw @s ["",{"text":"  Shop #$(id)$(tag) ","color":"gold"},{"nbt":"ms[0].name","storage":"mart:tmp","color":"yellow"},{"text":"  $(x) $(y) $(z) ($(dn))  $(n) items  ","color":"gray"},{"text":"[Manage]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(code)"},"hoverEvent":{"action":"show_text","contents":"Open the shop's management menu"}}]

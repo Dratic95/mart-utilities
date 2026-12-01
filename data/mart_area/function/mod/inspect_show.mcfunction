@@ -1,0 +1,2 @@
+# Macro args: id, owner, x1, z1, x2, z2, prev, rm, dn.
+$tellraw @s ["",{"text":"  #$(id) ","color":"light_purple"},{"nbt":"list[{id:$(owner)}].name","storage":"mart:players","color":"white"},{"text":"  $(x1), $(z1) to $(x2), $(z2) ($(dn))  active  ","color":"gray"},{"text":"[Preview]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(prev)"}},{"text":" "},{"text":"[Remove]","color":"red","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(rm)"}}]

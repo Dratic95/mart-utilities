@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "clicked_hitbox": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:interaction",
+          "nbt": "{Tags:[\"mt.hitbox\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "mart:event/interact"
+  }
+}

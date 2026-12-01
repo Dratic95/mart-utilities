@@ -1,0 +1,2 @@
+# Macro args: iid, ns, path, qty, pay.
+$tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"Bought $(qty)x ","color":"gray"},{"translate":"item.$(ns).$(path)","fallback":"%s","with":[{"translate":"block.$(ns).$(path)","fallback":"$(iid)"}],"color":"white"},{"text":" for ","color":"gray"},{"text":"$(pay) MB","color":"yellow"},{"text":". Items you can't carry drop at your feet (only you can pick them up).","color":"gray"}]
