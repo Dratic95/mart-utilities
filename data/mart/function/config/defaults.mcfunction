@@ -13,7 +13,7 @@ data modify storage mart:tmp defaults set value {\
   tp:{request_timeout:60,tpa_cooldown:30,rtp_cooldown:300,warmup:3,home_slots:3,\
       rtp_min:500,rtp_max:5000,rtp_center_x:0,rtp_center_z:0,rtp_attempts:5,\
       rtp_nether:1b,rtp_end:0b},\
-  bank:{block_value:9,netherite_value:10,max_balance:1000000000,history_size:10,baltop_cache:300},\
+  bank:{diamond_value:1,block_value:9,netherite_value:10,netherite_block_value:90,max_balance:1000000000,history_size:10,baltop_cache:300},\
   shop:{per_player:5,listings:16,max_stock:1728,max_price:1000000,max_buy:64,\
         page_size:8,coupons_per_owner:50,buyback_window:86400,use_range:12},\
   area:{max_size:64,per_player:1,lock_margin:6,near_margin:16},\

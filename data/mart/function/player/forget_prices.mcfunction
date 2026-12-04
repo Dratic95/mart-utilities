@@ -6,6 +6,7 @@
 
 scoreboard players reset @s mt.ctx_price
 scoreboard players reset @s mt.ctx_bb
+scoreboard players reset @s mt.ctx_per
 scoreboard players reset @s mt.ctx_pp1
 scoreboard players reset @s mt.ctx_pp2
 scoreboard players reset @s mt.ctx_pp3

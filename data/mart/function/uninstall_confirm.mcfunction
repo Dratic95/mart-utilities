@@ -101,6 +101,7 @@ scoreboard objectives remove mt.ctx_qty
 scoreboard objectives remove mt.pl_win
 scoreboard objectives remove mt.ctx_price
 scoreboard objectives remove mt.ctx_bb
+scoreboard objectives remove mt.ctx_per
 scoreboard objectives remove mt.ctx_pp1
 scoreboard objectives remove mt.ctx_pp2
 scoreboard objectives remove mt.ctx_pp3

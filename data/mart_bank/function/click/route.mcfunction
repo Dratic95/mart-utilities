@@ -8,6 +8,8 @@ execute if score $act mt.tmp matches 102 run return run function mart_bank:depos
 execute if score $act mt.tmp matches 103 run return run function mart_bank:deposit/ask_custom
 execute if score $act mt.tmp matches 104 run return run function mart_bank:deposit/netherite
 execute if score $act mt.tmp matches 105 run return run function mart_bank:deposit/ask_custom_netherite
+execute if score $act mt.tmp matches 106 run return run function mart_bank:deposit/netherite_blocks
+execute if score $act mt.tmp matches 107 run return run function mart_bank:deposit/ask_custom_netherite_blocks
 
 execute if score $act mt.tmp matches 110 run scoreboard players operation $target mt.tmp = $arg mt.tmp
 execute if score $act mt.tmp matches 110 run return run function mart_bank:pay/pick

@@ -25,6 +25,7 @@ scoreboard objectives add mt.pl_win dummy
 # the pass period an area price prompt is for (stress fix).
 scoreboard objectives add mt.ctx_price dummy
 scoreboard objectives add mt.ctx_bb dummy
+scoreboard objectives add mt.ctx_per dummy
 scoreboard objectives add mt.ctx_pp1 dummy
 scoreboard objectives add mt.ctx_pp2 dummy
 scoreboard objectives add mt.ctx_pp3 dummy

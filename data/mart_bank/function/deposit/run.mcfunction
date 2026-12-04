@@ -4,7 +4,8 @@
 # items and credits exactly what clear reports as removed, so the credit
 # can never be higher than the diamonds taken.
 # Input: $n (0 = all), $per (MB per item), mart:tmp dp.{item,kind,k?}
-# (k = history kind; missing means 1: diamonds and blocks. 12 = netherite).
+# (k = history kind; missing means 1: diamonds and blocks. 12 = netherite
+# ingots and blocks).
 # Context: as the player.
 # -----------------------------------------------------------------------------
 
@@ -14,7 +15,8 @@ execute if score $have mt.tmp matches 0 run return run tellraw @s ["",{"nbt":"pr
 execute if score $n mt.tmp matches 0 run scoreboard players operation $n mt.tmp = $have mt.tmp
 execute if score $n mt.tmp > $have mt.tmp run return run tellraw @s ["",{"nbt":"prefix.bank","storage":"mart:const","interpret":true},{"text":"You only have ","color":"red"},{"score":{"name":"$have","objective":"mt.tmp"},"color":"white"},{"text":" ","color":"red"},{"nbt":"dp.kind","storage":"mart:tmp","color":"red"},{"text":".","color":"red"}]
 
-# Value check before anything is removed ($n <= 2304 slots' worth, x <= 100).
+# Value check before anything is removed (a full inventory of items, x <= 10000
+# MB each, stays far below the score limit).
 scoreboard players operation $amt mt.tmp = $n mt.tmp
 scoreboard players operation $amt mt.tmp *= $per mt.tmp
 function mart_bank:api/self_balance

@@ -1,6 +1,7 @@
 # mart_shop:customer/buy
 # -----------------------------------------------------------------------------
-# Buys $qty of @s's current listing. Order of work:
+# Buys $qty bundles of @s's current listing (a bundle is lst.per items; 1 for
+# most listings). Order of work:
 #   checks (context, distance, stock, price) -> personal discount -> off-hand
 #   coupon -> payment (all or nothing) -> coupon used up -> stock -> items.
 # Money moves before items, and nothing is handed over if payment fails.
@@ -26,8 +27,18 @@ execute store result score $own mt.tmp run data get storage mart:tmp shop.owner
 execute if data storage mart:tmp shop{admin:0b} if score $own mt.tmp = $me mt.tmp run return run tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"You can't buy from your own shop. Use Take out in the manage menu.","color":"red"}]
 execute store result score $price mt.tmp run data get storage mart:tmp lst.price
 execute if score $price mt.tmp matches ..0 run return run tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"This item isn't for sale.","color":"red"}]
+# Bundles: $items = $qty x per. At most max_buy items at once, but one bundle
+# is always allowed ($qty is already capped at max_buy, so this can't overflow).
+execute store result score $per mt.tmp run data get storage mart:tmp lst.per
+execute unless score $per mt.tmp matches 1.. run scoreboard players set $per mt.tmp 1
+scoreboard players operation $items mt.tmp = $qty mt.tmp
+scoreboard players operation $items mt.tmp *= $per mt.tmp
+scoreboard players operation $bmax mt.tmp = #shop.buy mt.cfg
+scoreboard players operation $bmax mt.tmp /= $per mt.tmp
+execute if score $bmax mt.tmp matches ..0 run scoreboard players set $bmax mt.tmp 1
+execute if score $qty mt.tmp matches 2.. if score $items mt.tmp > #shop.buy mt.cfg run return run tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"You can buy at most ","color":"red"},{"score":{"name":"$bmax","objective":"mt.tmp"},"color":"white"},{"text":" bundle(s) at once.","color":"red"}]
 execute store result score $stock mt.tmp run data get storage mart:tmp lst.stock
-execute if data storage mart:tmp shop{admin:0b} if score $qty mt.tmp > $stock mt.tmp run return run tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"Only ","color":"red"},{"score":{"name":"$stock","objective":"mt.tmp"},"color":"white"},{"text":" left in stock.","color":"red"}]
+execute if data storage mart:tmp shop{admin:0b} if score $items mt.tmp > $stock mt.tmp run return run tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"Only ","color":"red"},{"score":{"name":"$stock","objective":"mt.tmp"},"color":"white"},{"text":" left in stock.","color":"red"}]
 
 # Price: personal discount first (unit price, rounded up), then the coupon.
 function mart_shop:customer/unit_price
@@ -35,6 +46,8 @@ function mart_shop:customer/unit_price
 # could raise the price between the menu and the click).
 execute unless score @s mt.ctx_price matches 0.. run return run function mart:util/stale
 execute if score $unit mt.tmp > @s mt.ctx_price run return run function mart_shop:customer/price_changed
+# ...and for the same number of items (the owner could change the bundle size).
+execute unless score @s mt.ctx_per = $per mt.tmp run return run function mart_shop:customer/price_changed
 scoreboard players operation $total mt.tmp = $unit mt.tmp
 scoreboard players operation $total mt.tmp *= $qty mt.tmp
 scoreboard players set $cserial mt.tmp 0
@@ -62,7 +75,9 @@ execute if data storage mart:tmp shop{admin:0b} store result score $ok mt.tmp ru
 execute if score $ok mt.tmp matches 0 if score $why mt.tmp matches 1 run return run tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"You don't have enough Mart Bucks. This costs ","color":"red"},{"score":{"name":"$pay","objective":"mt.tmp"},"color":"white"},{"text":" MB.","color":"red"}]
 execute if score $ok mt.tmp matches 0 run return run tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"text":"The shop owner can't receive any more Mart Bucks right now (balance limit).","color":"red"}]
 
-# Paid: use up the coupon, update stock, hand over the items.
+# Paid: use up the coupon, update stock, hand over the items. From here on
+# $qty counts items, not bundles (stock, delivery, messages).
+scoreboard players operation $qty mt.tmp = $items mt.tmp
 execute if score $cserial mt.tmp matches 1.. run function mart_deals:coupon/consume
 execute if data storage mart:tmp shop{admin:0b} run function mart_shop:customer/take_stock
 data modify storage mart:tmp tpl set from storage mart:tmp lst.item

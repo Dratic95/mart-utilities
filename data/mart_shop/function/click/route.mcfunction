@@ -39,5 +39,6 @@ execute if score $act mt.tmp matches 225 run scoreboard players set $num mt.tmp 
 execute if score $act mt.tmp matches 225 run return run function mart_shop:owner/set_limit
 execute if score $act mt.tmp matches 226 run return run function mart_shop:owner/rename
 execute if score $act mt.tmp matches 227 run return run function mart_shop:owner/clear_name
+execute if score $act mt.tmp matches 228 run return run function mart_shop:owner/ask_per
 
 function mart:util/stale

@@ -1,0 +1,4 @@
+# Buy buttons for a listing sold in bundles. Macro args: per, bmax, bmaxi, bcode.
+# Input: $bmax (bundles that fit in one purchase; the second button only when 2+).
+$execute if score $bmax mt.tmp matches 2.. run tellraw @s ["",{"text":"  "},{"text":"[Buy 1 ($(per) items)]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 21300001"}},{"text":" "},{"text":"[Buy $(bmax) ($(bmaxi) items)]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set $(bcode)"}},{"text":" "},{"text":"[Custom]","color":"yellow","clickEvent":{"action":"run_command","value":"/trigger mt.click set 21400000"},"hoverEvent":{"action":"show_text","contents":"Type how many bundles"}}]
+$execute if score $bmax mt.tmp matches ..1 run tellraw @s ["",{"text":"  "},{"text":"[Buy 1 ($(per) items)]","color":"green","clickEvent":{"action":"run_command","value":"/trigger mt.click set 21300001"}}]

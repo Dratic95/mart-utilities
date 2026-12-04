@@ -11,6 +11,9 @@ data modify storage mart:tmp lv.price set from storage mart:tmp lst.price
 data modify storage mart:tmp lv.stock set from storage mart:tmp lst.stock
 data modify storage mart:tmp lv.buyback set from storage mart:tmp lst.buyback
 data modify storage mart:tmp lv.limit set from storage mart:tmp lst.limit
+data modify storage mart:tmp lv.per set from storage mart:tmp lst.per
+function mart_shop:util/per_text with storage mart:tmp lv
+data modify storage mart:tmp lv.ut set from storage mart:tmp ps.ut
 execute store result storage mart:tmp lv.max int 1 run scoreboard players get #shop.stock mt.cfg
 execute store result storage mart:tmp lv.window int 1 run scoreboard players get #shop.window_s mt.cfg
 execute store result score $c mt.tmp run data get storage mart:tmp shop.id

@@ -1,2 +1,2 @@
-# Macro args: iid, ns, path, mark, price.
-$tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"translate":"item.$(ns).$(path)","fallback":"%s","with":[{"translate":"block.$(ns).$(path)","fallback":"$(iid)"}],"color":"white","hoverEvent":{"action":"show_item","contents":{"id":"$(iid)","count":1}}},{"text":"$(mark)","color":"light_purple"},{"text":"  $(price) MB each","color":"yellow"}]
+# Macro args: iid, ns, path, mark, ut, price.
+$tellraw @s ["",{"nbt":"prefix.shop","storage":"mart:const","interpret":true},{"translate":"item.$(ns).$(path)","fallback":"%s","with":[{"translate":"block.$(ns).$(path)","fallback":"$(iid)"}],"color":"white","hoverEvent":{"action":"show_item","contents":{"id":"$(iid)","count":1}}},{"text":"$(mark)","color":"light_purple"},{"text":"  $(price) MB$(ut)","color":"yellow"}]

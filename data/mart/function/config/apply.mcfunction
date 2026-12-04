@@ -106,6 +106,13 @@ execute store result score #srv.bcx mt.cfg run data get storage mart:config sett
 execute store result score #srv.bcz mt.cfg run data get storage mart:config settings.server.border_center_z
 
 #> Bank ------------------------------------------------------------------------
+# Value of one diamond: 1 .. 1000 (like netherite: a full inventory stays far
+# below the balance cap and the score limit)
+execute store result score #bank.dia mt.cfg run data get storage mart:config settings.bank.diamond_value
+execute if score #bank.dia mt.cfg matches ..0 run scoreboard players set #bank.dia mt.cfg 1
+execute if score #bank.dia mt.cfg matches 1001.. run scoreboard players set #bank.dia mt.cfg 1000
+execute store result storage mart:config settings.bank.diamond_value int 1 run scoreboard players get #bank.dia mt.cfg
+
 # Value of one diamond block: 1 .. 100
 execute store result score #bank.block mt.cfg run data get storage mart:config settings.bank.block_value
 execute if score #bank.block mt.cfg matches ..0 run scoreboard players set #bank.block mt.cfg 1
@@ -118,6 +125,13 @@ execute store result score #bank.neth mt.cfg run data get storage mart:config se
 execute if score #bank.neth mt.cfg matches ..0 run scoreboard players set #bank.neth mt.cfg 1
 execute if score #bank.neth mt.cfg matches 1001.. run scoreboard players set #bank.neth mt.cfg 1000
 execute store result storage mart:config settings.bank.netherite_value int 1 run scoreboard players get #bank.neth mt.cfg
+
+# Value of one netherite block: 1 .. 10000 (a full inventory of blocks,
+# about 2,600, is at most about 26 million MB: below the score limit)
+execute store result score #bank.nblock mt.cfg run data get storage mart:config settings.bank.netherite_block_value
+execute if score #bank.nblock mt.cfg matches ..0 run scoreboard players set #bank.nblock mt.cfg 1
+execute if score #bank.nblock mt.cfg matches 10001.. run scoreboard players set #bank.nblock mt.cfg 10000
+execute store result storage mart:config settings.bank.netherite_block_value int 1 run scoreboard players get #bank.nblock mt.cfg
 
 # Balance cap: 1 .. 2,000,000,000 (stays clear of the 2^31 score limit)
 execute store result score #bank.max mt.cfg run data get storage mart:config settings.bank.max_balance
